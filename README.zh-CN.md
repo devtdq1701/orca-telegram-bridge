@@ -275,7 +275,7 @@ Orca 机器人只能用文本回答，所以插件给了它一个约定：要发
 插件会在每条消息中把这个约定告诉 Orca 机器人，把这些行从回复中取出，先发送文字，再逐个发送带说明的文件。它对直接回复和 [Orca → Telegram 同步](#功能)都有效。
 
 - **图片**（PNG、JPEG、GIF、WEBP）作为照片发送。插件检查文件的内容，而不只是扩展名。Telegram 拒绝的照片（太大或太长）会作为文件重新发送。
-- **文档**：PDF、CSV、TSV、TXT、MD、XLSX、XLS、DOCX、DOC、PPTX、PPT、ODT、ODS、ODP。
+- **文档**：PDF、CSV、TSV、TXT、MD、XLSX、XLS、DOCX、DOC、PPTX、PPT、ODT、ODS、ODP、ZIP。
 - 指向图片或文档的 **https 链接**：由 Telegram 自己下载，所以没有任何东西离开你的电脑。
 - Telegram 的限制：照片最大 10 MB（通过链接为 5 MB），文档最大 50 MB（通过链接为 20 MB）。
 - 缺失、过大或不被允许的文件不会被发送；聊天里会得到一行简短的话，包含文件名（绝不包含完整路径）和原因。

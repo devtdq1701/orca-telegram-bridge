@@ -274,7 +274,7 @@ An Orca bot can only answer in text, so the plugin gives it a convention: to sen
 The plugin tells the Orca bot about this in every message, takes those lines out of the reply, sends the text, then sends each file with its caption. It works for direct replies and for [Orca → Telegram sync](#features).
 
 - **Images** (PNG, JPEG, GIF, WEBP) go as photos. The plugin checks the file's content, not only its extension. A photo Telegram refuses (too large or too long) goes again as a file.
-- **Documents**: PDF, CSV, TSV, TXT, MD, XLSX, XLS, DOCX, DOC, PPTX, PPT, ODT, ODS, ODP.
+- **Documents**: PDF, CSV, TSV, TXT, MD, XLSX, XLS, DOCX, DOC, PPTX, PPT, ODT, ODS, ODP, ZIP.
 - **https links** to images or documents: Telegram downloads them itself, so nothing leaves your computer.
 - Limits from Telegram: photos up to 10 MB (5 MB by link), documents up to 50 MB (20 MB by link).
 - A file that is missing, too large or not allowed is not sent; the chat gets one short line with the file name (never the full path) and the reason.

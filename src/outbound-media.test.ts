@@ -143,6 +143,7 @@ test('local files: PNG photo, PDF document, signature checks, and refusals by re
     await fs.writeFile(path.join(dir, 'mislabeled.jpg'), PNG)
     await fs.writeFile(path.join(dir, 'fake.png'), 'not an image')
     await fs.writeFile(path.join(dir, 'report.pdf'), '%PDF-1.4')
+    await fs.writeFile(path.join(dir, 'bundle.zip'), 'PK\u0003\u0004')
     await fs.writeFile(path.join(dir, 'id_rsa'), 'key')
     await fs.writeFile(path.join(dir, 'tool.exe'), 'MZ')
     await fs.mkdir(path.join(dir, 'folder.pdf'))
@@ -160,6 +161,9 @@ test('local files: PNG photo, PDF document, signature checks, and refusals by re
 
     const pdf = await loadLocalAttachment(path.join(dir, 'report.pdf'))
     assert.deepEqual(pdf.ok && [pdf.file.method, pdf.file.contentType], ['document', 'application/pdf'])
+
+    const zip = await loadLocalAttachment(path.join(dir, 'bundle.zip'))
+    assert.deepEqual(zip.ok && [zip.file.method, zip.file.filename, zip.file.contentType], ['document', 'bundle.zip', 'application/zip'])
 
     const problems = await Promise.all(
       ['fake.png', 'id_rsa', 'tool.exe', 'folder.pdf', 'gone.pdf'].map(async (name) => {

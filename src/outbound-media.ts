@@ -49,7 +49,8 @@ const DOCUMENT_CONTENT_TYPES: Record<string, string> = {
   '.ppt': 'application/vnd.ms-powerpoint',
   '.odt': 'application/vnd.oasis.opendocument.text',
   '.ods': 'application/vnd.oasis.opendocument.spreadsheet',
-  '.odp': 'application/vnd.oasis.opendocument.presentation'
+  '.odp': 'application/vnd.oasis.opendocument.presentation',
+  '.zip': 'application/zip'
 }
 
 // Folders that hold credentials; any file below them is refused whatever its extension.
