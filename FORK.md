@@ -3,7 +3,7 @@
 Fork của [drecchia/orca-telegram-bridge](https://github.com/drecchia/orca-telegram-bridge), tự maintain.
 
 - Nhánh `vnpt`: bản upstream đã release (tag `vX.Y.Z`) cộng các patch dưới đây. `main` giữ nguyên theo upstream.
-- Tag: `vX.Y.Z-vnpt.N`, version cùng giá trị trong `orca-plugin.json`. Plugin key vẫn là `drecchia.telegram-bridge`, nên cài từ fork thay thế bản cũ và giữ cấu hình bridge.
+- Tag: `vX.Y.Z-vnpt.N`, version cùng giá trị trong `orca-plugin.json`. Orca đặt plugin key theo chủ repo: cài từ fork ra `devtdq1701.telegram-bridge`, là plugin khác `drecchia.telegram-bridge`. Cấu hình (token, allowlist, roles) không tự sang; phải tắt bản cũ (hai bản cùng token sẽ tranh getUpdates) và chuyển `~/.config/orca/plugins-data/drecchia.telegram-bridge/` sang thư mục của key mới hoặc nhập lại.
 
 ## Patch
 
