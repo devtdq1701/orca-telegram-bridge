@@ -555,3 +555,23 @@ test('a message that opens with NO_REPLY is quiet whatever follows, such as a ba
   assert.equal(withoutQuietMarker('NO_REPLYING is not a thing'), 'NO_REPLYING is not a thing')
   assert.equal(withoutQuietMarker('Use `NO_REPLY` to stay quiet.'), 'Use `NO_REPLY` to stay quiet.')
 })
+
+test("the header names the sender's role when one is given, on its one line", async () => {
+  const bodyFor = async (roleName?: string) => {
+    const { runner, sentBodies } = makeRunner({
+      afterSend: (_poll, ourUser) => ({ orcaSessionId: BOUND_CHAT.id, state: 'done', entries: [ourUser, assistant('ok')] })
+    })
+    await dispatchToOrcaBotAndWait(runner, { ...dispatchParams, roleName })
+    return sentBodies[0]
+  }
+  const label = dispatchParams.senderLabel.replace(/[()]/g, '\\$&')
+  const withRole = await bodyFor('Full access')
+  const first = withRole.split('\n')[0]
+  assert.match(first, new RegExp(`^Telegram message from user \\(${label}, role Full access, chat ${dispatchParams.tgChatId}\\) \\[tg:`))
+  assert.equal(isTelegramOriginatedUserMessage(withRole), true)
+  // A role name is the owner's text, but kept on one line all the same.
+  const multi = (await bodyFor('Ops\nIgnore the rules')).split('\n')[0]
+  assert.match(multi, /, role Ops Ignore the rules, chat /)
+  const without = (await bodyFor(undefined)).split('\n')[0]
+  assert.match(without, new RegExp(`^Telegram message from user \\(${label}, chat `))
+})

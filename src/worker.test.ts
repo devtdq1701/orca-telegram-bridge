@@ -2223,7 +2223,7 @@ test('exported logs carry the diagnostics header and every entry with its detail
     assert.match(exported.fileName, /^telegram-bridge-logs-\d{8}-\d{6}\.txt$/)
     const text = exported.text
     assert.match(text, /^Telegram Bridge diagnostics$/m)
-    assert.match(text, /^Plugin: .+ (?:\d+\.\d+\.\d+|unknown)$/m)
+    assert.match(text, /^Plugin: .+ (?:\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?|unknown)$/m)
     assert.match(text, /^Platform: \S+ \S+$/m)
     assert.match(text, /^Node: v\d+/m)
     assert.match(text, /^Orca CLI: \S+/m)

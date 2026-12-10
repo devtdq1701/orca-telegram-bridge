@@ -2198,6 +2198,7 @@ export class BridgeRuntime {
         files,
         unaddressedGroupReply: unaddressed ? this.config.groupReply : undefined,
         rolePrompt: this.roleOf(fromId, msg.chat).prompt,
+        roleName: this.roleOf(fromId, msg.chat).name,
         answerLanguage:
           this.config.replyLanguage === 'auto' ? LANGUAGE_NAMES[messageLanguage.getStore() ?? 'en'] : undefined,
         timeoutMs: this.config.replyTimeoutSec * 1000,

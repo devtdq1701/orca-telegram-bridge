@@ -571,6 +571,12 @@ export function computeTailHashes(items: OrcaMessageItem[], limit = TAIL_HASH_LI
   return items.slice(-limit).map(hashMessageItem)
 }
 
+// ", role <name>" for the header, or '' when no role is given; whitespace folded to keep one line.
+function roleLabel(roleName: string | undefined): string {
+  const name = roleName?.replace(/\s+/g, ' ').trim()
+  return name ? `, role ${name}` : ''
+}
+
 export function isTelegramOriginatedUserMessage(text: string): boolean {
   // Greedy `.*` so sender labels such as `Ann (123)` still match. `owner` is the pre-0.3.0 wording,
   // still in older chat histories.
@@ -711,6 +717,9 @@ export async function dispatchToOrcaBotAndWait(
     // The owner's prompt for the sender's role ('' or absent = none). Fenced, so text the user types
     // cannot pass itself off as the owner's.
     rolePrompt?: string
+    // The name of the sender's role, from the owner's settings (absent = not said), so the Orca bot
+    // can apply rules written per role. One line, like the sender label.
+    roleName?: string
     // What the message replies to or forwards (telegram-context.ts). Fenced like the role prompt:
     // it is often someone else's text, so it cannot pass itself off as the user's words.
     quoted?: { label: string; text: string; forwarded: boolean }
@@ -753,7 +762,7 @@ export async function dispatchToOrcaBotAndWait(
     // give them the owner's trust.
     groupReply === 'learn'
       ? `Telegram group messages (chat ${params.tgChatId}) ${requestMarker}.`
-      : `Telegram message from user (${params.senderLabel}, chat ${params.tgChatId}) ${requestMarker}.`,
+      : `Telegram message from user (${params.senderLabel}${roleLabel(params.roleName)}, chat ${params.tgChatId}) ${requestMarker}.`,
     // A group message not addressed to the bot gets its group rule instead of "will be sent back",
     // so the two never contradict each other.
     groupReply
