@@ -9,6 +9,7 @@ Fork của [drecchia/orca-telegram-bridge](https://github.com/drecchia/orca-tele
 
 1. Bot được gửi file `.zip` lên Telegram (`src/outbound-media.ts`, `DOCUMENT_CONTENT_TYPES`). Không mở `.pfx/.p12/.key`: muốn gửi thì zip lại.
 2. Dòng đầu tin gửi Orca bot có tên role người gửi: `(@x, role Member, chat …)` (`src/orca-bridge.ts`, `roleLabel`). SOUL.md viết luật quyền theo role thay vì theo tên.
+3. Trong group, `/start` trơn (không `@bot`) bị bỏ qua để bot khác cùng group (bot EOF tĩnh) xử lý; `/start@<bot này>` vẫn trả lời (`src/worker.ts`, `groupMessageText`).
 
 ## Lên bản upstream mới
 

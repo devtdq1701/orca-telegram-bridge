@@ -2737,10 +2737,21 @@ test('group commands for this bot run without a mention; commands for another bo
     await controller.handleIncomingUpdate(groupUpdate(1, 555, '/help@other_bot'))
     assert.equal(deps.sentMessages.length, 0)
     await controller.handleIncomingUpdate(groupUpdate(2, 555, '/help@demo_orca_bot'))
-    await controller.handleIncomingUpdate(groupUpdate(3, 555, '/start'))
+    await controller.handleIncomingUpdate(groupUpdate(3, 555, '/help'))
     assert.equal(deps.sentMessages.length, 2)
     assert.ok(deps.sentMessages.every((m) => String(m.chatId) === String(GROUP_ID)))
     assert.equal(deps.sentToBots.length, 0)
+  })
+})
+
+test('a bare group /start is left to the other bots; /start@this_bot still answers', async () => {
+  await withAccess('', async (controller, deps) => {
+    await controller.handleIncomingUpdate(groupUpdate(1, 555, '/start'))
+    await controller.handleIncomingUpdate(groupUpdate(2, 555, '/start some_payload'))
+    assert.equal(deps.sentMessages.length, 0)
+    assert.equal(deps.sentToBots.length, 0)
+    await controller.handleIncomingUpdate(groupUpdate(3, 555, '/start@demo_orca_bot'))
+    assert.equal(deps.sentMessages.length, 1)
   })
 })
 

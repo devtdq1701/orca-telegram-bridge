@@ -2097,6 +2097,8 @@ export class BridgeRuntime {
       if (learning) return null
       const rawCmd = raw.split(/\s+/)[0]
       const at = rawCmd.indexOf('@')
+      // A bare '/start' in a group is left to the other bots there (VNPT fork): only '/start@this_bot' answers.
+      if (at === -1 && rawCmd.toLowerCase() === '/start') return null
       // '/cmd@other_bot' is for another bot in the same group.
       return at === -1 || rawCmd.slice(at + 1).toLowerCase() === username.toLowerCase()
         ? { text: raw, addressed: true }
